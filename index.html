@@ -1,10 +1,100 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Location Tracker</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 28px 24px;
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      color: #38bdf8;
+    }
+
+    p.subtitle {
+      font-size: 0.9rem;
+      color: #94a3b8;
+      margin-bottom: 24px;
+    }
+
+    button {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    #status {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: #34d399;
+      min-height: 22px;
+    }
+
+    #map {
+      display: none;
+      width: 100%;
+      height: 320px;
+      margin-top: 18px;
+      border: none;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+  </style>
+</head>
 <body>
-  <button onclick="startTracking()">Start</button>
-  <p id="status"></p>
-  <iframe id="map" style="display:none;"></iframe>
+  <div class="card">
+    <h1>📍 Live Location</h1>
+    <p class="subtitle">Click below to track your real-time position</p>
+    <button onclick="startTracking()">Start Tracking</button>
+    <p id="status"></p>
+    <iframe id="map"></iframe>
+  </div>
 
   <script>
     function startTracking() {
@@ -13,16 +103,21 @@
         return;
       }
 
+      document.getElementById("status").style.color = "#fbbf24";
+      document.getElementById("status").innerText = "Requesting location...";
+
       navigator.geolocation.watchPosition(
         (position) => {
           const lat = position.coords.latitude;
           const lon = position.coords.longitude;
 
+          document.getElementById("status").style.color = "#34d399";
           document.getElementById("status").innerText = "Location permission granted!";
           document.getElementById("map").src = `https://www.google.com/maps?q=${lat},${lon}&output=embed`;
           document.getElementById("map").style.display = "block";
         },
         (error) => {
+          document.getElementById("status").style.color = "#f87171";
           document.getElementById("status").innerText = "Location access was not granted.";
         },
         {
@@ -34,3 +129,4 @@
   </script>
 </body>
 </html>
+
