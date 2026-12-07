@@ -1,0 +1,30 @@
+
+function startTracking() {
+  if (!navigator.geolocation) {
+    alert("Your browser does not support location.");
+    return;
+  }
+
+  navigator.geolocation.watchPosition(
+    (position) => {
+      const lat = position.coords.latitude;
+      const lon = position.coords.longitude;
+
+      document.getElementById("status").innerText =
+        "Location permission granted!";
+      
+      document.getElementById("map").src =
+        `https://www.google.com/maps?q=${lat},${lon}&output=embed`;
+      
+      document.getElementById("map").style.display = "block";
+    },
+    (error) => {
+      document.getElementById("status").innerText =
+        "Location access was not granted.";
+    },
+    {
+      enableHighAccuracy: true,
+      maximumAge: 0
+    }
+  );
+}
