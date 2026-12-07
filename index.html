@@ -1,30 +1,36 @@
 
-function startTracking() {
-  if (!navigator.geolocation) {
-    alert("Your browser does not support location.");
-    return;
-  }
+<!DOCTYPE html>
+<html>
+<body>
+  <button onclick="startTracking()">Start</button>
+  <p id="status"></p>
+  <iframe id="map" style="display:none;"></iframe>
 
-  navigator.geolocation.watchPosition(
-    (position) => {
-      const lat = position.coords.latitude;
-      const lon = position.coords.longitude;
+  <script>
+    function startTracking() {
+      if (!navigator.geolocation) {
+        alert("Your browser does not support location.");
+        return;
+      }
 
-      document.getElementById("status").innerText =
-        "Location permission granted!";
-      
-      document.getElementById("map").src =
-        `https://www.google.com/maps?q=${lat},${lon}&output=embed`;
-      
-      document.getElementById("map").style.display = "block";
-    },
-    (error) => {
-      document.getElementById("status").innerText =
-        "Location access was not granted.";
-    },
-    {
-      enableHighAccuracy: true,
-      maximumAge: 0
+      navigator.geolocation.watchPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+
+          document.getElementById("status").innerText = "Location permission granted!";
+          document.getElementById("map").src = `https://www.google.com/maps?q=${lat},${lon}&output=embed`;
+          document.getElementById("map").style.display = "block";
+        },
+        (error) => {
+          document.getElementById("status").innerText = "Location access was not granted.";
+        },
+        {
+          enableHighAccuracy: true,
+          maximumAge: 0
+        }
+      );
     }
-  );
-}
+  </script>
+</body>
+</html>
